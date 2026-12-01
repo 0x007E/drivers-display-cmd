@@ -191,9 +191,11 @@ So the specific pixel can be addressed as `GFX_Point` with `x` and `y` coordinat
     while (1)
     {
         frame_set_pixel(point, color);
+        frame_refresh();
         _delay_ms(1000);
 
         frame_clear_pixel(point);
+        frame_refresh();
         _delay_ms(1000);
     }
 ```
