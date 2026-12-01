@@ -39,6 +39,13 @@ jobs:
           repository: 0x007E/drivers-display-font
           path: drivers-display-font
           token: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Checkout core_types-gfx repository
+        uses: actions/checkout@v7
+        with:
+          repository: 0x007E/core_types-gfx
+          path: core_types-gfx
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Checkout hal-common repository
         uses: actions/checkout@v7
@@ -97,6 +104,10 @@ jobs:
           cp -r ./drivers-display-font/font.c ./structure/drivers/display/font/
           cp -r ./drivers-display-font/font.h ./structure/drivers/display/font/
           cp -r ./drivers-display-font/fonts/*.c ./structure/drivers/display/font/fonts/
+
+          mkdir -p ./structure/core_types/gfx
+          cp -r ./core_types-gfx/color.h ./structure/core_types/gfx/
+          cp -r ./core_types-gfx/elements.h ./structure/core_types/gfx/
 
           mkdir -p ./structure/drivers/led/apa102
           cp -r ./drivers-led-apa102/apa102.c ./structure/drivers/led/apa102/

@@ -41,6 +41,11 @@ hal/
         ├── spi.c
         └── spi.h
 
+core_types/
+└── gfx/
+    ├── color.c
+    └── elements.h
+
 utils/
 └── macros/
     └── stringify.h
@@ -71,6 +76,10 @@ mkdir -p ./drivers/display/
 git clone https://github.com/0x007E/drivers-display-cmd.git   ./drivers/display
 mv ./drivers/display/drivers-display-cmd                      ./drivers/display/cmd
 
+mkdir -p ./core_types/
+git clone https://github.com/0x007E/core_types-gfx.git          ./core_types
+mv ./core_types/core_types-gfx                                  ./core_types/gfx
+
 mkdir -p ./hal/
 git clone https://github.com/0x007E/hal-common.git            ./hal
 mv ./hal/hal-common                                           ./hal/common
@@ -93,6 +102,8 @@ mv ./utils/utils-macros                                       ./utils/macros
 git submodule add https://github.com/0x007E/drivers-led-apa102.git    ./drivers/led/apa102
 git submodule add https://github.com/0x007E/drivers-display-font.git  ./drivers/display/font
 git submodule add https://github.com/0x007E/drivers-display-cmd.git   ./drivers/display/cmd
+
+git submodule add https://github.com/0x007E/core_types-gfx.git          ./core_types/gfx
 
 git submodule add https://github.com/0x007E/hal-common.git            ./hal/common
 # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
