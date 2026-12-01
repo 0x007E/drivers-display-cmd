@@ -121,7 +121,7 @@ void map_text_to_frame(GFX_Point point, const char *text, GFX_RGBA_Color color)
     {
         for (unsigned char i = 0; i < text_length; i++)
         {
-            GFX_Point char_point = {point.x + i * (FONT_WIDTH + 1), point.y};
+            GFX_Point char_point = {(point.x + i * FONT_WIDTH), point.y};
             map_character_to_frame(char_point, text[i], color);
         }
     }
